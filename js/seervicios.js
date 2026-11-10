@@ -268,7 +268,6 @@ document.querySelectorAll(".whatsapp-btn").forEach((button) => {
 
 const videoStaff = document.querySelector(".makeup-staff-video");
 const modalStaff = document.querySelector(".makeup-staff-modal");
-const videoStaffGrande = document.querySelector(".makeup-staff-video-grande");
 
 // Abrir el video ampliado
 videoStaff.addEventListener("click", async () => {
