@@ -1,0 +1,168 @@
+/* ==========================================
+   TESTIMONIOS MUNDO MONA
+========================================== */
+
+.testimonios-mundo-mona {
+  width: 100%;
+  padding: 28px 0 10px;
+  overflow: hidden;
+}
+
+.testimonios-mundo-mona-header {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.testimonios-mundo-mona-etiqueta {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-family: var(--font-4);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-rojo, #a52232);
+}
+
+.testimonios-mundo-mona-header h3 {
+  margin: 0 0 5px;
+  font-family: var(--font-3);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-rojo, #a52232);
+}
+
+.testimonios-mundo-mona-header p {
+  max-width: 360px;
+  margin: 0 auto;
+  font-family: var(--font-4);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #666;
+}
+
+/* Área de mensajes */
+
+.testimonios-mundo-mona-chat {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+
+  width: 100%;
+  min-height: 190px;
+  padding: 10px 0;
+}
+
+/* Globos */
+
+.mundo-mona-mensaje {
+  grid-area: 1 / 1;
+
+  width: 100%;
+  max-width: 600px;
+  justify-self: center;
+  box-sizing: border-box;
+
+  padding: 20px;
+  border-radius: 18px;
+
+  background: var(--color-rojo);
+  color: var(--color-blanco);
+  font-family: var(--font-4);
+  font-weight: 400;
+
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+/* Mismo diseño para todos los mensajes */
+
+.mundo-mona-mensaje.izquierda,
+.mundo-mona-mensaje.derecha {
+  align-self: center;
+  justify-self: stretch;
+  border-radius: 18px;
+  background: #fce8ec;
+  color: #352326;
+}
+
+/* Mensaje visible */
+
+.mundo-mona-mensaje.mundo-mona-mensaje-visible {
+  opacity: 1;
+  transform: translateY(0);
+  z-index: 1;
+}
+
+/* Mensaje saliente */
+
+.mundo-mona-mensaje.mundo-mona-mensaje-saliendo {
+  opacity: 0;
+  transform: translateY(-12px);
+  z-index: 0;
+}
+
+/* Texto */
+
+.mundo-mona-mensaje-texto {
+  margin: 0;
+  font-family: var(--font-4);
+  font-size: 0.93rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+/* Pie */
+
+.mundo-mona-mensaje-pie {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  font-family: var(--font-4);
+  font-size: 0.68rem;
+  color: #fcfbfb;
+}
+
+.mundo-mona-mensaje-check {
+  color: var(--color-blanco);
+  font-size: 0.8rem;
+  letter-spacing: -3px;
+  padding-right: 3px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .testimonios-mundo-mona {
+    padding-top: 20px;
+  }
+
+  .testimonios-mundo-mona-chat {
+    min-height: 220px;
+  }
+
+  .mundo-mona-mensaje {
+    padding: 17px;
+  }
+
+  .mundo-mona-mensaje-texto {
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+  .mundo-mona-mensaje {
+    transition: none;
+    transform: none;
+  }
+}
