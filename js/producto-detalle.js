@@ -7,6 +7,7 @@ const productContainer = document.getElementById("product-container");
 const relatedProductsContainer = document.getElementById("related-products");
 
 let currentProduct = null;
+let selectedVarieties = [];
 
 // =====================================================
 // INICIO
@@ -233,28 +234,44 @@ function containerContent(
         ${product.description || "Sin descripción"}
       </p>
 
+      <!-- ========================= -->
+<!-- VARIEDADES -->
+<!-- ========================= -->
 
-      <div class="product-categories">
+${
+  product.varities && product.varities.length
+    ? `
+        <div class="product-varieties">
+            <h3>
+                Seleccioná tus variedades
+            </h3>
 
-        ${
-          categories.length
-            ? categories
-                .map(
-                  (category) => `
-                    <span class="product-category">
-                      ${category.name}
-                    </span>
-                  `
-                )
-                .join("")
-            : `
-              <span class="product-category">
-                Sin categoría
-              </span>
-            `
-        }
+            <p>
+                Elegí ${product.requiredSelections || 1} opciones
+            </p>
 
-      </div>
+            <div class="varieties-options">
+                ${product.varities
+                  .filter((variety) => variety.active && variety.stock > 0)
+                  .map(
+                    (variety) => `
+                        <label class="variety-option">
+                            <input
+                                type="checkbox"
+                                class="variety-checkbox"
+                                value="${variety.id}"
+                            >
+
+                            <span>${variety.name}</span>
+                        </label>
+                    `
+                  )
+                  .join("")}
+            </div>
+        </div>
+    `
+    : ""
+}
 
 
       <!-- ========================= -->
@@ -303,6 +320,7 @@ function containerContent(
 
   initGallery();
   initQuantity();
+  initVarieties();
   initAddToCart();
 }
 
@@ -554,6 +572,36 @@ function initQuantity() {
   });
 }
 
+function initVarieties() {
+  const checkboxes = document.querySelectorAll(".variety-checkbox");
+
+  const requiredSelections = Number(currentProduct.requiredSelections) || 1;
+
+  selectedVarieties = [];
+
+  checkboxes.forEach((checkbox) => {
+    checkbox.addEventListener("change", () => {
+      if (checkbox.checked) {
+        if (selectedVarieties.length >= requiredSelections) {
+          checkbox.checked = false;
+          return;
+        }
+
+        selectedVarieties.push(checkbox.value);
+      } else {
+        selectedVarieties = selectedVarieties.filter(
+          (id) => id !== checkbox.value
+        );
+      }
+
+      checkboxes.forEach((option) => {
+        option.disabled =
+          !option.checked && selectedVarieties.length >= requiredSelections;
+      });
+    });
+  });
+}
+
 // =====================================================
 // AGREGAR AL CARRITO
 // =====================================================
@@ -570,6 +618,15 @@ function initAddToCart() {
   button.addEventListener("click", () => {
     const quantity = Number(quantityElement.textContent) || 1;
 
+    const requiredSelections = Number(currentProduct.requiredSelections) || 1;
+
+    if (
+      currentProduct.varities?.length &&
+      selectedVarieties.length !== requiredSelections
+    ) {
+      alert(`Tenés que seleccionar ${requiredSelections} variedades.`);
+      return;
+    }
     addProductToCart(currentProduct, quantity);
 
     // Feedback visual
@@ -593,7 +650,11 @@ function initAddToCart() {
 function addProductToCart(product, quantity) {
   const cart = getCart();
 
-  const existingProductIndex = cart.findIndex((item) => item.id === product.id);
+  const existingProductIndex = cart.findIndex(
+    (item) =>
+      item.id === product.id &&
+      JSON.stringify(item.varieties || []) === JSON.stringify(selectedVarieties)
+  );
 
   const productData = {
     id: product.id,
@@ -609,7 +670,7 @@ function addProductToCart(product, quantity) {
 
     quantity: quantity,
 
-    varieties: [],
+    varieties: [...selectedVarieties],
   };
 
   if (existingProductIndex !== -1) {

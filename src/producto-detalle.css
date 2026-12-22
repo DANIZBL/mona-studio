@@ -526,3 +526,109 @@
     right: 10px;
   }
 }
+
+/* =========================================
+   VARIEDADES DEL PRODUCTO
+========================================= */
+
+.product-varieties {
+  width: 100%;
+  margin: 25px 0;
+}
+
+.product-varieties h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-rojo);
+  margin-bottom: 8px;
+  font-family: var(--font-3);
+}
+
+.product-varieties p {
+  font-size: 20px;
+  color: var(--color-beige);
+  margin-bottom: 18px;
+  font-family: var(--font-3);
+  font-weight: 600;
+}
+
+/* CONTENEDOR */
+
+.varieties-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+/* CADA VARIEDAD */
+
+.variety-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  min-width: 55px;
+}
+
+/* OCULTAR CHECKBOX */
+
+.variety-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* NOMBRE DE LA VARIEDAD */
+
+.variety-option span {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-rojo);
+  font-family: var(--font-3);
+}
+
+/* CÍRCULO */
+
+.variety-option::after {
+  content: "";
+  width: 19px;
+  height: 19px;
+  border: 2px solid var(--color-rojo);
+  border-radius: 50%;
+  background: transparent;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+/* SELECCIONADO */
+
+.variety-option:has(input:checked)::after {
+  background: var(--color-rojo);
+  border-color: var(--color-rojo);
+  transform: scale(1.08);
+}
+
+/* HOVER */
+
+.variety-option:hover::after {
+  transform: scale(1.12);
+}
+
+/* DESHABILITADO */
+
+.variety-option:has(input:disabled) {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+  .varieties-options {
+    gap: 20px;
+  }
+
+  .variety-option span {
+    font-size: 13px;
+  }
+}

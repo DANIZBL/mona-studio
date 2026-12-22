@@ -103,7 +103,7 @@
               Quinceañeras
             </a>
 
-            <a href="/servicios/social.html" class="servicios-menu-link">
+            <a href="/social.html" class="servicios-menu-link">
               MUNDO MONA
             </a>
           </div>

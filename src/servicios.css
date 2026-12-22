@@ -1,4 +1,4 @@
-*,
+ss*,
 *::before,
 *::after {
   box-sizing: border-box;
@@ -1200,7 +1200,7 @@ MASAJES
 .servicio-presentacion-info-masajes h1 {
   color: var(--color-rojo);
   font-family: var(--font-3);
-  font-size: 5.5rem;
+  font-size: 4rem;
 }
 
 .servicio-presentacion-info-masajes h2 {
@@ -2581,7 +2581,8 @@ MANICURIA Y PEDICURIA
 
 .makeup-profesional-foto {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  height: auto;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
 }
 

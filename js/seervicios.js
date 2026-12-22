@@ -268,7 +268,6 @@ document.querySelectorAll(".whatsapp-btn").forEach((button) => {
 
 const videoStaff = document.querySelector(".makeup-staff-video");
 const modalStaff = document.querySelector(".makeup-staff-modal");
-const videoStaffGrande = document.querySelector(".makeup-staff-video-grande");
 
 // Abrir el video ampliado
 videoStaff.addEventListener("click", async () => {
@@ -635,4 +634,121 @@ if (document.readyState === "loading") {
   );
 } else {
   iniciarTestimoniosLimpiezaFacial();
+}
+
+/**====================Testimonios mundo mona========================== */
+// ==========================================
+// TESTIMONIOS MUNDO MONA
+// ==========================================
+
+const testimoniosMundoMona = [
+  "GRACIAS queda chico Que increíble son , la verdad vale la pena todo ❤️",
+
+  "Fui a un horario complicado y me trataron tan bien tan especial me hicieron sentir Me maquillaron y me peinaron y me dejaron una DIOSA ",
+
+  "Las elijo desde hoy y para siempre sos únicas ✨",
+
+  "La mejor experiencia, muy profesionales y atentas en cada detalle ❤️",
+];
+
+function iniciarTestimoniosMundoMona() {
+  const contenedor = document.getElementById("testimoniosMundoMonaChat");
+
+  if (!contenedor || contenedor.dataset.iniciado === "true") return;
+
+  contenedor.dataset.iniciado = "true";
+
+  const movimientoReducido = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  let indice = 0;
+  let mensajeActual = null;
+
+  function mostrarSiguienteTestimonio() {
+    const nuevoMensaje = document.createElement("article");
+
+    nuevoMensaje.className = "mundo-mona-mensaje";
+
+    const texto = document.createElement("p");
+
+    texto.className = "mundo-mona-mensaje-texto";
+    texto.textContent = `“${testimoniosMundoMona[indice]}”`;
+
+    const pie = document.createElement("div");
+
+    pie.className = "mundo-mona-mensaje-pie";
+
+    const etiqueta = document.createElement("span");
+
+    etiqueta.textContent = "Opinión de una clienta";
+
+    const checks = document.createElement("span");
+
+    checks.className = "mundo-mona-mensaje-check";
+    checks.setAttribute("aria-hidden", "true");
+    checks.textContent = "✓✓";
+
+    pie.append(etiqueta, checks);
+    nuevoMensaje.append(texto, pie);
+
+    contenedor.appendChild(nuevoMensaje);
+
+    // Retirar mensaje anterior
+    if (mensajeActual) {
+      const anterior = mensajeActual;
+
+      anterior.classList.remove("mundo-mona-mensaje-visible");
+
+      anterior.classList.add("mundo-mona-mensaje-saliendo");
+
+      if (movimientoReducido) {
+        anterior.remove();
+      } else {
+        anterior.addEventListener(
+          "transitionend",
+          (evento) => {
+            if (
+              evento.target === anterior &&
+              evento.propertyName === "opacity"
+            ) {
+              anterior.remove();
+            }
+          },
+          { once: true }
+        );
+
+        window.setTimeout(() => anterior.remove(), 700);
+      }
+    }
+
+    mensajeActual = nuevoMensaje;
+
+    // Mostrar nuevo mensaje
+    if (movimientoReducido) {
+      nuevoMensaje.classList.add("mundo-mona-mensaje-visible");
+    } else {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          nuevoMensaje.classList.add("mundo-mona-mensaje-visible");
+        });
+      });
+    }
+
+    indice = (indice + 1) % testimoniosMundoMona.length;
+  }
+
+  mostrarSiguienteTestimonio();
+
+  // Cambiar cada 4,5 segundos
+  window.setInterval(mostrarSiguienteTestimonio, 4500);
+}
+
+// Inicialización
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", iniciarTestimoniosMundoMona, {
+    once: true,
+  });
+} else {
+  iniciarTestimoniosMundoMona();
 }
