@@ -4,7 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Perfeccionamientos | Mona Studio</title>
+    <title>Perfeccionamientos</title>
+    <link rel="icon" type="image/png" href="/src/img/logo_ig.webp" />
 
     <link rel="stylesheet" href="./src/variables.css" />
     <link rel="stylesheet" href="./src/header.css" />
@@ -14,81 +15,15 @@
 
   <body>
     <!-- ============================HEDER========================== -->
-    <header class="main-header">
-      <div class="mobile-header">
-        <div class="hamburger">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-
-        <a href="index.html">
-          <img src="./src/img/logomona.webp" alt="Logo" class="mobile-logo" />
-        </a>
-
-        <div class="mobile-actions">
-          <button class="mobile-search-toggle">
-            <img src="./src/img/lupa.svg" alt="Buscar" />
-          </button>
-
-          <div class="cart">
-            <button class="cart-icon">
-              <img src="./src/img/carrito.svg" alt="" />
-            </button>
-
-            <span class="cart-count">0</span>
-          </div>
-        </div>
-      </div>
-
-      <nav class="nav">
-        <a class="boton" href="index.html">INICIO</a>
-        <a class="boton" href="#servicios">SERVICIOS</a>
-        <img src="./src/img/logomona.webp" alt="Logo" class="logo" />
-        <a class="boton" href="productos.html">TIENDA</a>
-
-        <a class="boton" href="#">INFO Y CONTACTO</a>
-
-        <div class="search-container">
-          <button class="search-toggle">
-            <img src="./src/img/lupa.svg" alt="Buscar" />
-          </button>
-
-          <div class="search-box">
-            <input
-              type="text"
-              id="header-search"
-              placeholder="Buscar productos..."
-              autocomplete="off"
-            />
-
-            <div id="search-results"></div>
-          </div>
-        </div>
-
-        <div class="cart">
-          <button class="cart-icon">
-            <img src="./src/img/carrito.svg" alt="" />
-          </button>
-          <span class="cart-count">0</span>
-        </div>
-      </nav>
-    </header>
-    <div class="overlay"></div>
+        <div id="header-container"></div>
     <!-- ====================================================== -->
-    <!-- ==========================================================
-     HERO
-========================================================== -->
 
     <section class="hero">
       <div class="page-container hero-container">
         <!-- Imagen -->
 
         <figure class="hero-image">
-          <img
-            src="./src/img/perf3.webp"
-            alt="Perfeccionamiento de maquillaje en Mona Studio"
-          />
+          <video  controls autoplay loop muted src="./src/img_servicios/perfeccionamiento_presentacion.mp4"></video>
         </figure>
 
         <!-- Contenido -->
@@ -112,6 +47,10 @@
               <span>📍 Modalidad</span>
               <strong>Presencial</strong>
             </div>
+            <div class="detail-item">
+              <span>📚 Clases</span>
+              <strong>Individuales</strong>
+            </div>
 
             <div class="detail-item">
               <span>🕒 Duración</span>
@@ -134,7 +73,13 @@
             </div>
           </div>
 
-          <a href="#" class="hero-button"> QUIERO INSCRIBIRME </a>
+          <button
+            type="button"
+            class="hero-button js-abrir-inscripcion"
+            data-curso="Perfeccionamientos de maquillaje"
+          >
+            QUIERO INSCRIBIRME
+          </button>
         </article>
       </div>
     </section>
@@ -224,13 +169,32 @@
       </div>
     </section>
 
+    
+<section class="perfeccionamiento-precios">
+
+    <!-- PERFECCIONAMIENTO 1 -->
+    <article class="perfeccionamiento-precio-card">
+        <h1>Perfeccionamiento 1</h1>
+
+        <p>
+            Valor por clase:
+            <span>$130.000</span>
+        </p>
+
+        <p>
+            PROMO X3 CLASES:
+            <span>$300.000</span>
+        </p>
+    </article>
+</section>
+
+
     <!-- ===========================================
                 GALERÍA PERFECCIONAMIENTO
 ============================================ -->
 
     <section class="perfeccionamiento-gallery-section">
       <div class="perfeccionamiento-gallery-header">
-        <h2>Perfeccioná tu técnica</h2>
       <div
         id="perfeccionamientoGallery"
         class="perfeccionamiento-gallery"
@@ -287,6 +251,26 @@
         </div>
       </div>
     </section>
+
+    
+<section class="perfeccionamiento-precios">
+    <!-- PERFECCIONAMIENTO 2 -->
+    <article class="perfeccionamiento-precio-card">
+        <h1>Perfeccionamiento 2</h1>
+
+        <p>
+            Valor por clase:
+            <span>$130.000</span>
+        </p>
+
+        <p>
+            PROMO X2 CLASES:
+            <span>$220.000</span>
+        </p>
+    </article>
+
+</section>
+
 
     <!-- =========================================================
      GALERÍA NOVIAS
@@ -367,7 +351,7 @@
       <div class="container">
         <span> MONA STUDIO </span>
 
-        <h2>Llevá tu tecnica al siguiente nivel.</h2>
+        <h2>Llevá tu técnica al siguiente nivel.</h2>
 
         <p>
           Elegí el perfeccionamiento que mejor se adapte a tus objetivos y seguí
@@ -378,48 +362,121 @@
       </div>
     </section>
 
-    <footer class="footer">
-      <div class="footer-container">
-        <!-- SEGUINOS -->
-        <div class="footer-column">
-          <h3 class="footer-toggle">SEGUINOS</h3>
-          <div class="footer-content">
-            <div class="social-icons">
-              <img
-                src="./src/img/redes1.png"
-                alt="Instagram"
-                class="social-icon"
-              />
-            </div>
+    <!-- ========================FOOTER======================================== -->
+
+   <div id="footer-container"></div>
+
+        <!-- ==========================================
+     MODAL DE INSCRIPCIÓN
+========================================== -->
+
+    <div
+      class="inscripcion-modal"
+      id="modalInscripcion"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="inscripcionTitulo"
+    >
+      <div class="inscripcion-contenedor">
+        <!-- BOTÓN CERRAR -->
+        <button
+          type="button"
+          class="inscripcion-cerrar"
+          id="cerrarInscripcion"
+          aria-label="Cerrar formulario"
+        >
+          &times;
+        </button>
+
+        <!-- ENCABEZADO -->
+        <div class="inscripcion-encabezado">
+          <span class="inscripcion-etiqueta"> INSCRIPCIONES </span>
+
+          <h2 id="inscripcionTitulo">Reservá tu lugar</h2>
+
+          <p>Completá tus datos para continuar por WhatsApp.</p>
+
+          <div class="inscripcion-curso">
+            Curso seleccionado:
+            <strong id="nombreCursoSeleccionado"></strong>
           </div>
         </div>
 
-        <!-- NAVEGACIÓN -->
-        <div class="footer-column">
-          <h3 class="footer-toggle">NAVEGACIÓN</h3>
-          <div class="footer-content">
-            <ul>
-              <li><a href="#">INICIO</a></li>
-              <li><a href="#">SERVICIOS</a></li>
-              <li><a href="#">TIENDA</a></li>
-              <li><a href="#">CURSOS</a></li>
-              <li><a href="#">INFO Y CONTACTO</a></li>
-            </ul>
-          </div>
-        </div>
+        <!-- FORMULARIO -->
+        <form id="formularioInscripcion">
+          <div class="inscripcion-campo">
+            <label for="inscripcionNombre"> Nombre completo </label>
 
-        <!-- CONTACTO -->
-        <div class="footer-column">
-          <h3 class="footer-toggle">CONTACTÁNOS</h3>
-          <div class="footer-content">
-            <p>WHATSAPP</p>
-            <p>EMAIL</p>
-            <p>DIRECCION</p>
+            <input
+              type="text"
+              id="inscripcionNombre"
+              name="nombre"
+              placeholder="Ingresá tu nombre y apellido"
+              autocomplete="name"
+              required
+              minlength="3"
+              maxlength="100"
+            />
           </div>
-        </div>
+
+          <!-- EDAD -->
+          <div class="inscripcion-campo">
+            <label for="inscripcionEdad"> Edad </label>
+
+            <input
+              type="number"
+              id="inscripcionEdad"
+              name="edad"
+              placeholder="Ingresá tu edad"
+              min="1"
+              max="120"
+              step="1"
+              required
+            />
+          </div>
+
+          <div class="inscripcion-campo">
+            <label for="inscripcionTelefono"> Teléfono </label>
+
+            <input
+              type="tel"
+              id="inscripcionTelefono"
+              name="telefono"
+              placeholder="Ej.: 11 2345 6789"
+              autocomplete="tel"
+              required
+              minlength="6"
+              maxlength="25"
+            />
+          </div>
+
+          <div class="inscripcion-campo">
+            <label for="inscripcionCorreo"> Correo electrónico </label>
+
+            <input
+              type="email"
+              id="inscripcionCorreo"
+              name="correo"
+              placeholder="tuemail@ejemplo.com"
+              autocomplete="email"
+              required
+              maxlength="254"
+            />
+          </div>
+
+          <button type="submit" class="inscripcion-enviar">
+            CONTINUAR POR WHATSAPP
+          </button>
+
+          <p class="inscripcion-nota">
+            Tus datos se utilizarán para gestionar tu inscripción.
+          </p>
+        </form>
       </div>
-    </footer>
+    </div>
 
+    <script src="./js/footer.js"></script>
     <script src="./js/header.js"></script>
     <script src="./js/curso3.js"></script>
   </body>

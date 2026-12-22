@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <link rel="icon" type="image/png" href="/src/img/logo_ig.webp" />
+    <title>Curso de automaquillaje</title>
     <link rel="stylesheet" href="./src/variables.css" />
     <link rel="stylesheet" href="./src/header.css" />
     <link rel="stylesheet" href="./src/footer.css" />
@@ -11,72 +12,15 @@
   </head>
   <body>
     <!-- ============================HEDER========================== -->
-    <header class="main-header">
-      <div class="mobile-header">
-        <div class="hamburger">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-
-        <a href="index.html">
-          <img src="./src/img/logomona.webp" alt="Logo" class="mobile-logo" />
-        </a>
-
-        <div class="mobile-actions">
-          <button class="mobile-search-toggle">
-            <img src="./src/img/lupa.svg" alt="Buscar" />
-          </button>
-
-          <div class="cart">
-            <button class="cart-icon">
-              <img src="./src/img/carrito.svg" alt="" />
-            </button>
-
-            <span class="cart-count">0</span>
-          </div>
-        </div>
-      </div>
-
-      <nav class="nav">
-        <a class="boton" href="index.html">INICIO</a>
-        <a class="boton" href="#servicios">SERVICIOS</a>
-        <img src="./src/img/logomona.webp" alt="Logo" class="logo" />
-        <a class="boton" href="productos.html">TIENDA</a>
-
-        <a class="boton" href="#">INFO Y CONTACTO</a>
-
-        <div class="search-container">
-          <button class="search-toggle">
-            <img src="./src/img/lupa.svg" alt="Buscar" />
-          </button>
-
-          <div class="search-box">
-            <input
-              type="text"
-              id="header-search"
-              placeholder="Buscar productos..."
-              autocomplete="off"
-            />
-
-            <div id="search-results"></div>
-          </div>
-        </div>
-
-        <div class="cart">
-          <button class="cart-icon">
-            <img src="./src/img/carrito.svg" alt="" />
-          </button>
-          <span class="cart-count">0</span>
-        </div>
-      </nav>
-    </header>
-    <div class="overlay"></div>
+    <div id="header-container"></div>
     <!-- ====================================================== -->
 
     <section class="curso-hero reveal">
       <div class="curso-hero-img">
-        <img src="./src/img/img_curso2_1.png" alt="Curso de automaquillaje" />
+        <img
+          src="./src/img/auto_maq_oportada.webp"
+          alt="Curso de automaquillaje"
+        />
       </div>
 
       <div class="curso-hero-content">
@@ -125,6 +69,8 @@
           <li>Materiales incluidos</li>
         </ul>
 
+        <h3>$90.000</h3>
+
         <span class="duracion">⏰ 1 clase · 1h 30min</span>
       </div>
 
@@ -146,7 +92,9 @@
           <li>Materiales incluidos</li>
         </ul>
 
-        <span class="duracion">⏰ 1 clase · 2.5 a 3 horas</span>
+        <h3>$110.000</h3>
+
+        <span class="duracion">⏰ 1 clase · 2 a 3 horas</span>
       </div>
     </section>
 
@@ -160,7 +108,7 @@
 
       <div class="dias">
         <div class="dia">
-          <h3>DÍA DOS</h3>
+          <h3>DÍA UNO</h3>
 
           <ul>
             <li>Preparación de la piel</li>
@@ -173,7 +121,7 @@
         </div>
 
         <div class="dia">
-          <h3>DÍA UNO</h3>
+          <h3>DÍA DOS</h3>
 
           <ul>
             <li>Todo sobre delineado</li>
@@ -183,6 +131,32 @@
             <li>Uso adecuado de brochas</li>
           </ul>
         </div>
+      </div>
+
+      <div class="curso-completo-precio">
+        <h2>CURSO COMPLETO:</h2>
+        <h3>$180.000</h3>
+      </div>
+    </section>
+
+    <section class="quince-reviews">
+      <div class="quince-reviews-container">
+        <span class="quince-section-subtitle"> LO QUE DICEN DE NOSOTRAS </span>
+
+        <h2>Ellas ya vivieron la experiencia</h2>
+
+        <div class="quince-review-whatsapp">
+          <div class="quince-review-message">
+            <p id="quince-review-text"></p>
+
+            <div class="quince-review-info">
+              <strong id="quince-review-name"></strong>
+              <span id="quince-review-time"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="quince-review-dots" id="quince-review-dots"></div>
       </div>
     </section>
 
@@ -206,55 +180,133 @@
         días.
       </p>
 
-      <a href="#" class="btn-curso"> QUIERO SER PARTE </a>
+      <button
+        type="button"
+        class="hero-button js-abrir-inscripcion"
+        data-curso="Automaquillaje"
+      >
+        QUIERO INSCRIBIRME
+      </button>
     </section>
 
-    <!-- ========================== FOOTER =========================== -->
-    <footer class="footer">
-      <div class="footer-container">
-        <!-- SEGUINOS -->
-        <div class="footer-column">
-          <h3 class="footer-toggle">SEGUINOS</h3>
-          <div class="footer-content">
-            <div class="social-icons">
-              <img
-                src="./src/img/redes1.png"
-                alt="Instagram"
-                class="social-icon"
-              />
-            </div>
+    <!-- ========================FOOTER======================================== -->
+
+    <div id="footer-container"></div>
+
+    <!-- ==========================================
+     MODAL DE INSCRIPCIÓN
+========================================== -->
+
+    <div
+      class="inscripcion-modal"
+      id="modalInscripcion"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="inscripcionTitulo"
+    >
+      <div class="inscripcion-contenedor">
+        <!-- BOTÓN CERRAR -->
+        <button
+          type="button"
+          class="inscripcion-cerrar"
+          id="cerrarInscripcion"
+          aria-label="Cerrar formulario"
+        >
+          &times;
+        </button>
+
+        <!-- ENCABEZADO -->
+        <div class="inscripcion-encabezado">
+          <span class="inscripcion-etiqueta"> INSCRIPCIONES </span>
+
+          <h2 id="inscripcionTitulo">Reservá tu lugar</h2>
+
+          <p>Completá tus datos para continuar por WhatsApp.</p>
+
+          <div class="inscripcion-curso">
+            Curso seleccionado:
+            <strong id="nombreCursoSeleccionado"></strong>
           </div>
         </div>
 
-        <!-- NAVEGACIÓN -->
-        <div class="footer-column">
-          <h3 class="footer-toggle">NAVEGACIÓN</h3>
-          <div class="footer-content">
-            <ul>
-              <li><a href="#">INICIO</a></li>
-              <li><a href="#">SERVICIOS</a></li>
-              <li><a href="#">TIENDA</a></li>
-              <li><a href="#">CURSOS</a></li>
-              <li><a href="#">INFO Y CONTACTO</a></li>
-            </ul>
-          </div>
-        </div>
+        <!-- FORMULARIO -->
+        <form id="formularioInscripcion">
+          <div class="inscripcion-campo">
+            <label for="inscripcionNombre"> Nombre completo </label>
 
-        <!-- CONTACTO -->
-        <div class="footer-column">
-          <h3 class="footer-toggle">CONTACTÁNOS</h3>
-          <div class="footer-content">
-            <p>WHATSAPP</p>
-            <p>EMAIL</p>
-            <p>DIRECCION</p>
+            <input
+              type="text"
+              id="inscripcionNombre"
+              name="nombre"
+              placeholder="Ingresá tu nombre y apellido"
+              autocomplete="name"
+              required
+              minlength="3"
+              maxlength="100"
+            />
           </div>
-        </div>
+
+          <!-- EDAD -->
+          <div class="inscripcion-campo">
+            <label for="inscripcionEdad"> Edad </label>
+
+            <input
+              type="number"
+              id="inscripcionEdad"
+              name="edad"
+              placeholder="Ingresá tu edad"
+              min="1"
+              max="120"
+              step="1"
+              required
+            />
+          </div>
+
+          <div class="inscripcion-campo">
+            <label for="inscripcionTelefono"> Teléfono </label>
+
+            <input
+              type="tel"
+              id="inscripcionTelefono"
+              name="telefono"
+              placeholder="Ej.: 11 2345 6789"
+              autocomplete="tel"
+              required
+              minlength="6"
+              maxlength="25"
+            />
+          </div>
+
+          <div class="inscripcion-campo">
+            <label for="inscripcionCorreo"> Correo electrónico </label>
+
+            <input
+              type="email"
+              id="inscripcionCorreo"
+              name="correo"
+              placeholder="tuemail@ejemplo.com"
+              autocomplete="email"
+              required
+              maxlength="254"
+            />
+          </div>
+
+          <button type="submit" class="inscripcion-enviar">
+            CONTINUAR POR WHATSAPP
+          </button>
+
+          <p class="inscripcion-nota">
+            Tus datos se utilizarán para gestionar tu inscripción.
+          </p>
+        </form>
       </div>
-    </footer>
+    </div>
 
     <!-- ===================================================== -->
 
     <script src="./js/header.js"></script>
+    <script src="./js/footer.js"></script>
     <script src="./js/cursos.js"></script>
     <script src="./js/curso2.js"></script>
   </body>

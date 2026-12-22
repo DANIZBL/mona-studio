@@ -20,116 +20,176 @@ function changeHeroImage() {
 
 setInterval(changeHeroImage, 6000);
 
+document.addEventListener("DOMContentLoaded", () => {
+  const contenedor = document.querySelector(".experience-image");
+
+  if (!contenedor) return;
+
+  const imagenes = contenedor.querySelectorAll(".experience-slide");
+
+  if (imagenes.length <= 1) return;
+
+  let indiceActual = 0;
+
+  setInterval(() => {
+    imagenes[indiceActual].classList.remove("active");
+
+    indiceActual = (indiceActual + 1) % imagenes.length;
+
+    imagenes[indiceActual].classList.add("active");
+  }, 4000);
+});
+
 /*==================================================
-                GALERÍA MONA
+          GALERÍAS MONA STUDIO: FOTOS Y VIDEOS
 ==================================================*/
 
-const galleryImages = document.querySelectorAll(".gallery-grid img");
+const gallerySections = document.querySelectorAll(".novias-gallery");
 
 const galleryModal = document.getElementById("galleryModal");
-
+const galleryModalContent = document.getElementById("galleryModalContent");
 const galleryModalImage = document.getElementById("galleryModalImage");
+const galleryModalVideo = document.getElementById("galleryModalVideo");
 
 const galleryClose = document.getElementById("galleryClose");
-
 const galleryPrev = document.getElementById("galleryPrev");
-
 const galleryNext = document.getElementById("galleryNext");
-
 const galleryCounter = document.getElementById("galleryCounter");
 
+let currentGalleryItems = [];
 let currentImage = 0;
 
 let touchStartX = 0;
-
 let touchEndX = 0;
 
 /*==================================================
-            ABRIR GALERÍA
+                OBTENER ELEMENTOS
 ==================================================*/
 
-function openGallery(index) {
+function getGalleryItems(section) {
+  return Array.from(
+    section.querySelectorAll(".gallery-grid img, .gallery-grid video")
+  );
+}
+
+/*==================================================
+                  ABRIR GALERÍA
+==================================================*/
+
+function openGallery(items, index) {
+  currentGalleryItems = items;
   currentImage = index;
 
   updateGallery();
 
   galleryModal.classList.add("active");
-
   document.body.classList.add("gallery-open");
 }
 
 /*==================================================
-            CERRAR GALERÍA
+                  CERRAR GALERÍA
 ==================================================*/
 
 function closeGallery() {
   galleryModal.classList.remove("active");
-
   document.body.classList.remove("gallery-open");
+
+  galleryModalVideo.pause();
+  galleryModalVideo.removeAttribute("src");
+  galleryModalVideo.load();
 }
 
 /*==================================================
-            ACTUALIZAR IMAGEN
+                ACTUALIZAR VISOR
 ==================================================*/
 
 function updateGallery() {
-  galleryModalImage.src = galleryImages[currentImage].src;
+  if (!currentGalleryItems.length) return;
 
-  galleryModalImage.alt = galleryImages[currentImage].alt;
+  const item = currentGalleryItems[currentImage];
 
-  galleryCounter.textContent = `${currentImage + 1} / ${galleryImages.length}`;
+  // Detener y limpiar el video anterior
+  galleryModalVideo.pause();
+  galleryModalVideo.removeAttribute("src");
+  galleryModalVideo.load();
+
+  if (item.tagName === "VIDEO") {
+    galleryModalImage.style.display = "none";
+    galleryModalVideo.style.display = "block";
+
+    galleryModalVideo.src = item.currentSrc || item.src;
+    galleryModalVideo.poster = item.poster || "";
+    galleryModalVideo.currentTime = 0;
+  } else {
+    galleryModalVideo.style.display = "none";
+    galleryModalImage.style.display = "block";
+
+    galleryModalImage.src = item.src;
+    galleryModalImage.alt = item.alt || "";
+  }
+
+  galleryCounter.textContent = `${currentImage + 1} / ${
+    currentGalleryItems.length
+  }`;
 }
 
 /*==================================================
-            SIGUIENTE
+                    SIGUIENTE
 ==================================================*/
 
 function nextImage() {
-  currentImage++;
+  if (!currentGalleryItems.length) return;
 
-  if (currentImage >= galleryImages.length) {
-    currentImage = 0;
-  }
-
+  currentImage = (currentImage + 1) % currentGalleryItems.length;
   updateGallery();
 }
 
 /*==================================================
-            ANTERIOR
+                    ANTERIOR
 ==================================================*/
 
 function previousImage() {
-  currentImage--;
+  if (!currentGalleryItems.length) return;
 
-  if (currentImage < 0) {
-    currentImage = galleryImages.length - 1;
-  }
+  currentImage =
+    (currentImage - 1 + currentGalleryItems.length) %
+    currentGalleryItems.length;
 
   updateGallery();
 }
 
 /*==================================================
-            CLICK EN LAS IMÁGENES
+          CONFIGURAR TODAS LAS GALERÍAS
 ==================================================*/
 
-galleryImages.forEach((image, index) => {
-  image.addEventListener("click", () => {
-    openGallery(index);
+gallerySections.forEach((section) => {
+  const items = getGalleryItems(section);
+
+  items.forEach((item, index) => {
+    item.setAttribute("draggable", "false");
+
+    if (item.tagName === "VIDEO") {
+      item.muted = true;
+      item.playsInline = true;
+      item.preload = "metadata";
+    }
+
+    item.addEventListener("click", () => {
+      openGallery(items, index);
+    });
   });
 });
 
 /*==================================================
-            BOTONES
+                      BOTONES
 ==================================================*/
 
 galleryClose.addEventListener("click", closeGallery);
-
 galleryNext.addEventListener("click", nextImage);
-
 galleryPrev.addEventListener("click", previousImage);
 
 /*==================================================
-        CERRAR HACIENDO CLICK AFUERA
+                CERRAR AL HACER CLICK AFUERA
 ==================================================*/
 
 galleryModal.addEventListener("click", (e) => {
@@ -139,39 +199,26 @@ galleryModal.addEventListener("click", (e) => {
 });
 
 /*==================================================
-                TECLADO
+                      TECLADO
 ==================================================*/
 
 document.addEventListener("keydown", (e) => {
   if (!galleryModal.classList.contains("active")) return;
 
-  switch (e.key) {
-    case "Escape":
-      closeGallery();
-
-      break;
-
-    case "ArrowRight":
-      nextImage();
-
-      break;
-
-    case "ArrowLeft":
-      previousImage();
-
-      break;
-  }
+  if (e.key === "Escape") closeGallery();
+  if (e.key === "ArrowRight") nextImage();
+  if (e.key === "ArrowLeft") previousImage();
 });
 
 /*==================================================
-            SWIPE CELULAR
+                  SWIPE CELULAR
 ==================================================*/
 
-galleryModal.addEventListener("touchstart", (e) => {
+galleryModalContent.addEventListener("touchstart", (e) => {
   touchStartX = e.changedTouches[0].screenX;
 });
 
-galleryModal.addEventListener("touchend", (e) => {
+galleryModalContent.addEventListener("touchend", (e) => {
   touchEndX = e.changedTouches[0].screenX;
 
   const distance = touchStartX - touchEndX;
@@ -186,22 +233,22 @@ galleryModal.addEventListener("touchend", (e) => {
 });
 
 /*==================================================
-            PREVENIR DRAG
+                  PREVENIR DRAG
 ==================================================*/
-
-galleryImages.forEach((image) => {
-  image.setAttribute("draggable", "false");
-});
 
 galleryModalImage.setAttribute("draggable", "false");
+galleryModalVideo.setAttribute("draggable", "false");
 
-/*==================================================
-            PRELOAD
-==================================================*/
+/*================================================
+  PRELOAD DE IMÁGENES DE EXPERIENCIA MONA
+================================================*/
+
+const galleryImages = document.querySelectorAll(
+  ".experience-image .experience-slide"
+);
 
 galleryImages.forEach((image) => {
   const preload = new Image();
-
   preload.src = image.src;
 });
 
@@ -211,21 +258,19 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
   const testimonios = [
-    "No fue solamente maquillaje y peinado. Fue uno de los momentos más lindos de todo nuestro casamiento.",
-
-    "Me sentí hermosa desde el primer momento. Todo salió exactamente como lo soñaba.",
-
-    "La tranquilidad que me transmitieron hizo que disfrutara cada segundo de mi gran día.",
-
     "El maquillaje quedó impecable durante toda la fiesta. ¡Volvería a elegirlas mil veces!",
 
+    "Hola anto!!! No se me corrio el maquillaje en toda la noche, ni un retoque me hice! Estuvo todo increíble, te quería agradecer por tu trabajo y profesionalismo! La pasamos increíble ayer",
+
     "Más que un servicio, fue una experiencia hermosa. Gracias por hacerme sentir tan especial.",
+
+    "Todas, absolutamente todas son un sueño perfecto en su atención ❤️",
+
+    "Gracias chicas por todo. Salio todo muy hermoso y me duro mucho el maquillaje y peinado. A la gente le gusto mucho tambien",
 
     "Nunca imaginé sentirme tan cómoda frente a una cámara. El maquillaje quedó perfecto.",
 
     "Mi mamá, mis hermanas y yo disfrutamos muchísimo de la preparación. Fue un momento inolvidable.",
-
-    "Lloré de emoción cuando me vi al espejo. Gracias por hacer realidad el look que siempre soñé.",
 
     "Recibí elogios toda la noche. El peinado y el maquillaje duraron impecables hasta el final.",
 
@@ -264,3 +309,318 @@ document.addEventListener("DOMContentLoaded", () => {
 
   setInterval(cambiarTestimonio, 5000);
 });
+
+/*================================================
+WHATSAPP
+======================================*/
+
+const noviasBtn = document.querySelector(".novias-btn");
+
+if (noviasBtn) {
+  const whatsappNumber = "3434403870";
+  const message = noviasBtn.dataset.message;
+
+  noviasBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+      message
+    )}`;
+
+    window.open(whatsappUrl, "_blank");
+  });
+}
+
+/*===========================================*/
+
+const videoNovias = document.querySelector(".novias-video");
+const modalNovias = document.querySelector(".novias-video-modal");
+const videoNoviasGrande = document.querySelector(".novias-video-grande");
+
+const videoNoviasPlay = document.querySelector(".novias-video-play");
+const videoNoviasSound = document.querySelector(".novias-video-sound");
+
+// =====================================================
+// ACTUALIZAR ICONO PLAY / PAUSA
+// =====================================================
+
+function actualizarIconoPlay() {
+  if (!videoNoviasPlay) return;
+
+  const pausado = videoNovias.paused;
+
+  videoNoviasPlay.classList.toggle("is-paused", pausado);
+
+  videoNoviasPlay.setAttribute(
+    "aria-label",
+    pausado ? "Reproducir video" : "Pausar video"
+  );
+}
+
+// =====================================================
+// ACTUALIZAR ICONO DE SONIDO
+// =====================================================
+
+function actualizarIconoSonido() {
+  if (!videoNoviasSound) return;
+
+  const sonidoActivado = !videoNovias.muted;
+
+  videoNoviasSound.classList.toggle("is-unmuted", sonidoActivado);
+
+  videoNoviasSound.setAttribute(
+    "aria-label",
+    sonidoActivado ? "Silenciar video" : "Activar sonido"
+  );
+}
+
+// =====================================================
+// PLAY / PAUSA EN LA VISTA PREVIA
+// =====================================================
+
+videoNoviasPlay?.addEventListener("click", async (event) => {
+  event.stopPropagation();
+
+  if (videoNovias.paused) {
+    try {
+      await videoNovias.play();
+    } catch (error) {
+      console.warn("No se pudo reproducir el video:", error);
+    }
+  } else {
+    videoNovias.pause();
+  }
+
+  actualizarIconoPlay();
+});
+
+// =====================================================
+// ACTIVAR / DESACTIVAR SONIDO EN LA VISTA PREVIA
+// =====================================================
+
+videoNoviasSound?.addEventListener("click", (event) => {
+  event.stopPropagation();
+
+  videoNovias.muted = !videoNovias.muted;
+
+  // Si se activa el sonido, intentar iniciar la reproducción
+  if (!videoNovias.muted && videoNovias.paused) {
+    videoNovias.play().catch(() => {});
+  }
+
+  actualizarIconoSonido();
+  actualizarIconoPlay();
+});
+
+// Mantener los iconos sincronizados con el video
+videoNovias.addEventListener("play", actualizarIconoPlay);
+videoNovias.addEventListener("pause", actualizarIconoPlay);
+videoNovias.addEventListener("volumechange", actualizarIconoSonido);
+
+// Estado inicial
+actualizarIconoPlay();
+actualizarIconoSonido();
+
+// =====================================================
+// ABRIR VIDEO AMPLIADO
+// =====================================================
+
+videoNovias.addEventListener("click", async () => {
+  if (modalNovias.open) return;
+
+  const tiempo = videoNovias.currentTime;
+  const sonidoActivado = !videoNovias.muted;
+  const estabaPausado = videoNovias.paused;
+
+  // Evitar reproducir ambos videos al mismo tiempo
+  videoNovias.pause();
+
+  videoNoviasGrande.muted = !sonidoActivado;
+  modalNovias.showModal();
+
+  try {
+    if (videoNoviasGrande.readyState < 1) {
+      await new Promise((resolve) => {
+        videoNoviasGrande.addEventListener("loadedmetadata", resolve, {
+          once: true,
+        });
+      });
+    }
+
+    videoNoviasGrande.currentTime = tiempo;
+
+    if (!estabaPausado) {
+      await videoNoviasGrande.play();
+    }
+  } catch (error) {
+    console.warn("No se pudo reproducir el video ampliado:", error);
+  }
+});
+
+// =====================================================
+// CERRAR AL HACER CLIC EN EL FONDO OSCURO
+// =====================================================
+
+modalNovias.addEventListener("click", (event) => {
+  if (event.target === modalNovias) {
+    modalNovias.close();
+  }
+});
+
+// =====================================================
+// SINCRONIZAR Y REANUDAR AL CERRAR
+// =====================================================
+
+modalNovias.addEventListener("close", () => {
+  const tiempo = videoNoviasGrande.currentTime;
+  const sonidoActivado = !videoNoviasGrande.muted;
+  const estabaPausado = videoNoviasGrande.paused;
+
+  videoNoviasGrande.pause();
+
+  videoNovias.currentTime = tiempo;
+  videoNovias.muted = !sonidoActivado;
+
+  if (!estabaPausado) {
+    videoNovias.play().catch(() => {});
+  }
+
+  actualizarIconoPlay();
+  actualizarIconoSonido();
+});
+
+/* =====================================================
+   GALERÍA DE VIDEOS 3
+===================================================== */
+
+/* =========================
+   VIDEOS
+========================= */
+
+const galleria3VideosItems = [
+  {
+    type: "video",
+    src: "../src/img_servicios/exp_mona6.mp4",
+  },
+  {
+    type: "video",
+    src: "../src/img_servicios/exp_mona8.mp4",
+  },
+  {
+    type: "video",
+    src: "../src/img_servicios/exp_mona7.mp4",
+  },
+  {
+    type: "video",
+    src: "../src/img_servicios/exp_mona11.mp4",
+  },
+  {
+    type: "video",
+    src: "../src/img_servicios/exp_mona12.mp4",
+  },
+  {
+    type: "video",
+    src: "../src/img_servicios/exp_mona13.mp4",
+  },
+];
+
+/* =========================
+   CONTENEDOR
+========================= */
+
+const galleria3VideosGallery = document.getElementById(
+  "galleria3VideosGallery"
+);
+
+/* =========================
+   VALIDAR CONTENEDOR
+========================= */
+
+if (galleria3VideosGallery) {
+  /* =========================
+     CREAR GALERÍA
+  ========================= */
+
+  galleria3VideosItems.forEach((item) => {
+    const galleryItem = document.createElement("div");
+
+    galleryItem.classList.add("galleria-3-item");
+
+    /* =========================
+       CREAR VIDEO
+    ========================= */
+
+    if (item.type === "video") {
+      const video = document.createElement("video");
+
+      video.src = item.src;
+      video.muted = true;
+      video.loop = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.controls = true;
+      video.preload = "auto";
+
+      video.setAttribute("muted", "");
+      video.setAttribute("autoplay", "");
+      video.setAttribute("playsinline", "");
+      video.setAttribute("webkit-playsinline", "");
+
+      video.play().catch((error) => {
+        console.log("Autoplay bloqueado:", error);
+      });
+
+      galleryItem.appendChild(video);
+    } else if (item.type === "image") {
+      /* =========================
+   CREAR IMAGEN
+========================= */
+      const img = document.createElement("img");
+
+      img.src = item.src;
+      img.alt = "Momentos en familia";
+      img.loading = "lazy";
+
+      galleryItem.appendChild(img);
+    }
+
+    /* =========================
+       AGREGAR A LA GALERÍA
+    ========================= */
+
+    galleria3VideosGallery.appendChild(galleryItem);
+  });
+}
+
+/* ============================================== */
+
+/* =========================
+   VIDEOS
+========================= */
+
+const momentosEnFamiliaItems = [
+  {
+    type: "video",
+    src: "../src/img_servicios/exp_mona2.mp4",
+  },
+  {
+    type: "image",
+    src: "../src/img/novias_familia1.webp",
+  },
+  {
+    type: "video",
+    src: "../src/img_servicios/exp_mona8.mp4",
+  },
+  {
+    type: "image",
+    src: "../src/img/novias_familia2.webp",
+  },
+  {
+    type: "video",
+    src: "../src/img_servicios/exp_mona10.mp4",
+  },
+  {
+    type: "image",
+    src: "../src/img/novias_familia3.webp",
+  },
+];

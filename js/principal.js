@@ -10,33 +10,31 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       video: "../src/vid/video_header2.mp4",
       title: "MONA",
-      description:
-        "Es un espacio pensado para que te sientas cómoda, cuidada y segura desde el primer momento.",
+      description: "Técnica y calidez en cada detalle",
     },
     {
-      video: "../src/vid/video_header5.mp4",
-      title: "MONA",
-      description:
-        "Es un espacio pensado para que te sientas cómoda, cuidada y segura desde el primer momento.",
-    },
-
-    {
-      video: "../src/vid/video_header3.mp4",
-      title: "MAKE UP Y PEINADO",
-      description:
-        "Un día único merece un look que te haga sentir completamente vos.",
+      video: "../src/vid/video_header7.mp4",
+      title: "MAKE UP ﹠ PEINADO",
+      description: "Tu próximo evento merece un look a la altura",
     },
 
     {
       video: "../src/vid/video_header1.mp4",
-      title: "Quinceañeras",
-      description:
-        "Maquillaje y peinado pensados para que disfrutes y brilles en cada ocasión.",
+      title: "QUINCEAÑERAS",
+      description: "Un look único para tu noche especial",
     },
     {
-      video: "../src/vid/video_header4.mp4",
-      title: "",
-      description: "",
+      video: "../src/vid/video_header5.mp4",
+      title: "En MONA",
+      description:
+        "Estás en manos de profesionales en constante formación, con vasta experiencia, dedicación y una atención que cuida cada detalle.",
+    },
+
+    {
+      video: "../src/vid/video_header7.mp4",
+      title: "Convertí tu pasión por el maquillaje en una profesión",
+      description:
+        "Aprende a maquillar de manera profesional, desarrolla tu técnica y preparate para salir al mundo laboral en tiempo record.",
     },
   ];
 

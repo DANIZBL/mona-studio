@@ -7,72 +7,91 @@
     <link rel="stylesheet" href="./src/header.css" />
     <link rel="stylesheet" href="./src/footer.css" />
     <link rel="stylesheet" href="./src/cursos_profesionales.css" />
-    <title>Document</title>
+    <title>Cursos profesionales</title>
+    <link rel="icon" type="image/png" href="/src/img/logo_ig.webp" />
   </head>
   <body>
     <!-- ============================HEDER========================== -->
-    <header class="main-header">
-      <div class="mobile-header">
-        <div class="hamburger">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
+    <div id="header-container"></div>
+    <!-- ==========================================
+     CUENTA REGRESIVA - CURSO MAQUILLAJE
+     Para activar: quitar los comentarios
+========================================== -->
 
-        <a href="index.html">
-          <img src="./src/img/logomona.webp" alt="Logo" class="mobile-logo" />
-        </a>
+    <section class="cuenta-regresiva">
+      <div class="cuenta-regresiva-overlay">
+        <div class="cuenta-regresiva-contenido">
+          <!-- PARTE IZQUIERDA -->
 
-        <div class="mobile-actions">
-          <button class="mobile-search-toggle">
-            <img src="./src/img/lupa.svg" alt="Buscar" />
-          </button>
+          <div class="cuenta-regresiva-info">
+            <span class="cuenta-regresiva-titulo-pequeno"> CURSO: </span>
 
-          <div class="cart">
-            <button class="cart-icon">
-              <img src="./src/img/carrito.svg" alt="" />
-            </button>
+            <h1 class="cuenta-regresiva-titulo">
+              MAQUILLAJE<br />
+              PROFESIONAL<br />
+              INICIAL
+            </h1>
 
-            <span class="cart-count">0</span>
+            <p class="cuenta-regresiva-descripcion">
+              UNA INSERCIÓN INTEGRAL AL MUNDO DEL MAQUILLAJE PROFESIONAL QUE
+              COMBINA TEORÍA, PRÁCTICA Y EL TEMARIO MÁS COMPLETO DE LA CIUDAD.
+            </p>
+          </div>
+
+          <!-- PARTE DERECHA -->
+
+          <div class="cuenta-regresiva-card">
+            <ul class="cuenta-regresiva-lista">
+              <li>4 Meses</li>
+              <li>100% Práctico</li>
+              <li>Certificación profesional</li>
+              <li>16 clases presenciales</li>
+              <li>Materiales incluidos</li>
+            </ul>
+
+            <div class="cuenta-regresiva-detalles">
+              <div>
+                <span>🕘</span>
+                <strong>Sábados · 9 a 13 hs</strong>
+              </div>
+
+              <div>
+                <span>📍</span>
+                <strong>Mona Studio</strong>
+              </div>
+            </div>
+
+            <!-- CUENTA REGRESIVA -->
+
+            <div class="cuenta-regresiva-contador">
+              <div class="cuenta-regresiva-bloque">
+                <span id="cuenta-regresiva-dias">00</span>
+                <small>Días</small>
+              </div>
+
+              <div class="cuenta-regresiva-bloque">
+                <span id="cuenta-regresiva-horas">00</span>
+                <small>Horas</small>
+              </div>
+
+              <div class="cuenta-regresiva-bloque">
+                <span id="cuenta-regresiva-minutos">00</span>
+                <small>Min</small>
+              </div>
+
+              <div class="cuenta-regresiva-bloque">
+                <span id="cuenta-regresiva-segundos">00</span>
+                <small>Seg</small>
+              </div>
+            </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <nav class="nav">
-        <a class="boton" href="index.html">INICIO</a>
-        <a class="boton" href="#servicios">SERVICIOS</a>
-        <img src="./src/img/logomona.webp" alt="Logo" class="logo" />
-        <a class="boton" href="productos.html">TIENDA</a>
-
-        <a class="boton" href="#">INFO Y CONTACTO</a>
-
-        <div class="search-container">
-          <button class="search-toggle">
-            <img src="./src/img/lupa.svg" alt="Buscar" />
-          </button>
-
-          <div class="search-box">
-            <input
-              type="text"
-              id="header-search"
-              placeholder="Buscar productos..."
-              autocomplete="off"
-            />
-
-            <div id="search-results"></div>
-          </div>
-        </div>
-
-        <div class="cart">
-          <button class="cart-icon">
-            <img src="./src/img/carrito.svg" alt="" />
-          </button>
-          <span class="cart-count">0</span>
-        </div>
-      </nav>
-    </header>
-    <div class="overlay"></div>
-    <!-- ====================================================== -->
+    <!-- ==========================================
+     FIN CUENTA REGRESIVA
+========================================== -->
 
     <main class="cursos">
       <!-- ENCABEZADO -->
@@ -87,25 +106,39 @@
         <!-- CURSO 1 -->
         <article class="curso">
           <div class="curso-imagen">
-            <img src="./src/img/curso1_1.webp" alt="Imagen del curso" />
+            <img src="./src/img/curso1_portada.webp" alt="Imagen del curso" />
           </div>
           <div class="curso-info">
-            <h2>MAQUILLAJE PROFESIONAL INICIAL</h2>
+            <h2>MAQUILLAJE PROFESIONAL INICIAL INTENSIVO✨</h2>
             <p>
-              UNA INSERCCIÓN INTEGRAL AL MUNDO DEL MAQUILLAJE PROFESIONAL QUE
-              COMBINA TEORÍA, PRÁCTICA Y EL TEMARIO MÁS COMPLETO DE LA CIUDAD.
+              UNA INSERCIÓN INTEGRAL AL MUNDO DEL MAQUILLAJE PROFESIONAL QUE
+              COMBINA TEORÍA, PRÁCTICA Y EL TEMARIO MÁS COMPLETO DE LA CIUDAD,
+              AHORA EN SU VERSIÓN INTENSIVA.
             </p>
             <a href="curso1.html" class="btn-curso"> IR AL CURSO </a>
           </div>
         </article>
+
         <!-- CURSO 2 -->
         <article class="curso">
           <div class="curso-imagen">
-            <img src="./src/img/curso1_1.webp" alt="Imagen del curso" />
+            <img src="./src/img/curso5_portada.webp" alt="Imagen del curso" />
           </div>
           <div class="curso-info">
             <h2>MAQUILLAJE PROFESIONAL AVANZADO</h2>
-            <p>PROXIMAMENTE MAS INFORMACIÓN</p>
+            <p>PRÓXIMAMENTE MÁS INFORMACIÓN</p>
+            <a href="#" class="btn-curso"> IR AL CURSO </a>
+          </div>
+        </article>
+
+        <!-- CURSO 3 -->
+        <article class="curso">
+          <div class="curso-imagen">
+            <img src="./src/img/curso4_portada.webp" alt="Imagen del curso" />
+          </div>
+          <div class="curso-info">
+            <h2>PEINADO PROFESIONAL</h2>
+            <p>PRÓXIMAMENTE MÁS INFORMACIÓN</p>
             <a href="#" class="btn-curso"> IR AL CURSO </a>
           </div>
         </article>
@@ -114,47 +147,10 @@
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="footer-container">
-        <!-- SEGUINOS -->
-        <div class="footer-column">
-          <h3 class="footer-toggle">SEGUINOS</h3>
-          <div class="footer-content">
-            <div class="social-icons">
-              <img
-                src="./src/img/redes1.png"
-                alt="Instagram"
-                class="social-icon"
-              />
-            </div>
-          </div>
-        </div>
+    <!-- ========================FOOTER======================================== -->
+    <div id="footer-container"></div>
 
-        <!-- NAVEGACIÓN -->
-        <div class="footer-column">
-          <h3 class="footer-toggle">NAVEGACIÓN</h3>
-          <div class="footer-content">
-            <ul>
-              <li><a href="#">INICIO</a></li>
-              <li><a href="#">SERVICIOS</a></li>
-              <li><a href="#">TIENDA</a></li>
-              <li><a href="#">CURSOS</a></li>
-              <li><a href="#">INFO Y CONTACTO</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- CONTACTO -->
-        <div class="footer-column">
-          <h3 class="footer-toggle">CONTACTÁNOS</h3>
-          <div class="footer-content">
-            <p>WHATSAPP</p>
-            <p>EMAIL</p>
-            <p>DIRECCION</p>
-          </div>
-        </div>
-      </div>
-    </footer>
     <script src="./js/header.js"></script>
+    <script src="./js/footer.js"></script>
   </body>
 </html>

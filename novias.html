@@ -3,75 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Novias</title>
+    <link rel="icon" type="image/png" href="/src/img/logo_ig.webp" />
     <link rel="stylesheet" href="./src/variables.css" />
     <link rel="stylesheet" href="./src/header.css" />
     <link rel="stylesheet" href="./src/footer.css" />
     <link rel="stylesheet" href="./src/novias.css" />
+    <link rel="stylesheet" href="./src/marcas.css" />
   </head>
   <body>
     <!-- ============================HEDER========================== -->
-    <header class="main-header">
-      <div class="mobile-header">
-        <div class="hamburger">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-
-        <a href="index.html">
-          <img src="./src/img/logomona.webp" alt="Logo" class="mobile-logo" />
-        </a>
-
-        <div class="mobile-actions">
-          <button class="mobile-search-toggle">
-            <img src="./src/img/lupa.svg" alt="Buscar" />
-          </button>
-
-          <div class="cart">
-            <button class="cart-icon">
-              <img src="./src/img/carrito.svg" alt="" />
-            </button>
-
-            <span class="cart-count">0</span>
-          </div>
-        </div>
-      </div>
-
-      <nav class="nav">
-        <a class="boton" href="index.html">INICIO</a>
-        <a class="boton" href="#servicios">SERVICIOS</a>
-        <img src="./src/img/logomona.webp" alt="Logo" class="logo" />
-        <a class="boton" href="productos.html">TIENDA</a>
-
-        <a class="boton" href="#">INFO Y CONTACTO</a>
-
-        <div class="search-container">
-          <button class="search-toggle">
-            <img src="./src/img/lupa.svg" alt="Buscar" />
-          </button>
-
-          <div class="search-box">
-            <input
-              type="text"
-              id="header-search"
-              placeholder="Buscar productos..."
-              autocomplete="off"
-            />
-
-            <div id="search-results"></div>
-          </div>
-        </div>
-
-        <div class="cart">
-          <button class="cart-icon">
-            <img src="./src/img/carrito.svg" alt="" />
-          </button>
-          <span class="cart-count">0</span>
-        </div>
-      </nav>
-    </header>
-    <div class="overlay"></div>
+    <div id="header-container"></div>
     <!-- ====================================================== -->
     <main class="novias-page">
       <!-- ======================================================
@@ -109,9 +51,9 @@
             <span class="novias-subtitle"> MONA STUDIO </span>
 
             <h1>
-              Tu día.<br />
-              Tu momento.<br />
-              Tu experiencia.
+              TU DÍA.<br />
+              TU MOMENTO.<br />
+              TU EXPERIENCIA.
             </h1>
 
             <p>
@@ -120,13 +62,19 @@
               vida.
             </p>
 
-            <a href="#experiencia-mona" class="novias-btn"> LO QUIERO! </a>
+            <a
+              href="#experiencia-mona"
+              class="novias-btn"
+              data-message="Hola! Estoy interesada en la experiencia para novias y quiero más información."
+            >
+              ¡LO QUIERO!
+            </a>
           </div>
         </div>
 
         <!-- TESTIMONIO -->
         <div class="novias-hero-testimonial">
-          <span>TESTIMONIO DE UNA NOVIA</span>
+          <span>PALABRAS DE NUESTRAS NOVIAS</span>
 
           <blockquote>
             "No fue solamente maquillaje y peinado. Fue uno de los momentos más
@@ -163,12 +111,97 @@
               </p>
             </div>
 
-            <div class="novias-intro-image">
+            <d iv class="novias-intro-image">
               <img src="./src/img/novias2.webp" alt="Novia" />
             </div>
           </div>
         </div>
       </section>
+
+      
+<!-- ==========================================
+     SECCIÓN: CADA NOVIA ELIGE SU EXPERIENCIA
+========================================== -->
+
+<section class="novias-video-section">
+  <div class="novias-video-container">
+
+    
+
+<div class="novias-video-wrapper">
+
+  <video
+    class="novias-video"
+    src="./src/videos_social/video_social3.mp4"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    aria-label="Video de las experiencias para novias de MONA"
+  ></video>
+
+  <!-- CONTROLES DEL VIDEO -->
+  <div class="novias-video-controls">
+
+    <!-- PLAY / PAUSA -->
+    <button
+      type="button"
+      class="novias-video-play"
+      aria-label="Pausar video"
+    >
+      <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M8 5v14M16 5v14" />
+      </svg>
+
+      <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m8 5 12 7-12 7z" />
+      </svg>
+    </button>
+
+    <!-- SONIDO -->
+    <button
+      type="button"
+      class="novias-video-sound"
+      aria-label="Activar sonido"
+    >
+      <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4z" />
+        <path d="m16 9 5 6m0-6-5 6" />
+      </svg>
+
+      <svg class="icon-sound" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4z" />
+        <path d="M15.5 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13" />
+      </svg>
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- Modal del video de novias -->
+<dialog class="novias-video-modal" aria-label="Video de las experiencias para novias">
+  <video
+    class="novias-video-grande"
+    src="./src/videos_social/video_social3.mp4"
+    loop
+    playsinline
+    controls
+    preload="metadata"
+    aria-label="Video ampliado de las experiencias para novias de MONA"
+  ></video>
+</dialog>
+
+
+    <div class="novias-video-content">
+      <h1>CADA NOVIA ELIGE SU EXPERIENCIA</h1>
+    </div>
+
+  </div>
+</section>
+
 
       <!-- ======================================================
               NOS ADAPTAMOS
@@ -190,6 +223,22 @@
           </p>
         </div>
       </section>
+
+              <!-- =========================================================
+     GALERÍA MOMENTOS EN FAMILIA
+========================================================= -->
+
+<section class="momentos-en-familia-section">
+
+  <div class="momentos-en-familia-header">
+    <h2>Vivilo con las personas que amas</h2>
+
+    <img src="./src/img_servicios/novias_familia.webp" alt="imagen">
+  </div>
+
+</section>
+
+
       <!-- ======================================================
                 EXPERIENCIA MONA
 ====================================================== -->
@@ -198,7 +247,17 @@
         <div class="novias-container">
           <div class="experience-grid">
             <div class="experience-image">
-              <img src="./src/img/novias3.webp" alt="Experiencia Mona" />
+              <img
+                src="./src/img_servicios/exp_mona6.webp"
+                alt="Experiencia Mona"
+                class="experience-slide active"
+              />
+
+              <img
+                src="./src/img/novias3.webp"
+                alt="Preparación de novias en MONA"
+                class="experience-slide"
+              />
             </div>
 
             <div class="experience-content">
@@ -230,7 +289,7 @@
             </div>
           </div>
 
-          <div class="experience-includes">
+           <div class="experience-includes">
             <h3>¿Qué incluye?</h3>
 
             <div class="experience-includes-grid">
@@ -257,33 +316,103 @@
               </div>
             </div>
           </div>
+
+
+<!-- =========================================================
+     GALERÍA DE VIDEOS 3
+========================================================= -->
+
+<section class="galleria-3item-section">
+
+  <div class="galleria-3-header">
+    <h2>Ellas ya vivieron la experiencia</h2>
+  </div>
+
+  <div
+    id="galleria3VideosGallery"
+    class="galleria-3-gallery"
+  ></div>
+
+<!-- ========================GALLERIA EXPERIENCIA==================================== -->
+          <section class="novias-gallery">
+            <div class="novias-container">
+              <h2>Experiencia Mona</h2>
+
+              <div class="gallery-grid">
+                
+                <img
+                  src="./src/img_servicios/exp_mona14.webp"
+                  alt="Maquillaje de novia"
+                />
+
+                <video
+                  src="./src/img_servicios/exp_mona1.mp4"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  preload="metadata"
+                  aria-label="Video de maquillaje de novia"
+                ></video>
+
+                <img
+                  src="./src/img_servicios/exp_mona2.webp"
+                  alt="Look de novia"
+                />
+
+                <video
+                  src="./src/img_servicios/exp_mona2.mp4"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  preload="metadata"
+                  aria-label="Video de maquillaje de novia"
+                ></video>
+                <img
+                  src="./src/img_servicios/exp_mona3.webp"
+                  alt="Maquillaje de novia"
+                />
+
+                <video
+                  src="./src/img_servicios/exp_mona3.mp4"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  preload="metadata"
+                  aria-label="Video de maquillaje de novia"
+                ></video>
+
+                <img
+                  src="./src/img_servicios/exp_mona8.webp"
+                  alt="Look de novia"
+                />
+
+                <img
+                  src="./src/img_servicios/exp_mona5.webp"
+                  alt="Look de novia"
+                />
+              </div>
+            </div>
+          </section>
+
+          <!-- =============================================================== -->
         </div>
       </section>
 
-      <!-- ======================================================
-                        GALERÍA
-    ======================================================= -->
+      <!-- ========================MARCAS======================================== -->
 
-      <section class="novias-gallery">
-        <div class="novias-container">
-          <span class="section-subtitle"> GALERÍA </span>
+      <section class="marcas">
+        <h2>TRABAJAMOS CON LAS MEJORES MARCAS</h2>
 
-          <h2>Inspiración para tu gran día.</h2>
-
-          <div class="gallery-grid">
-            <img src="./src/img/novias4.webp" alt="" />
-            <img src="./src/img/novias2.webp" alt="" />
-            <img src="./src/img/novias7.webp" alt="" />
-            <img src="./src/img/novias1.webp" alt="" />
-
-            <img src="./src/img/novias9.webp" alt="" />
-            <img src="./src/img/novias5.webp" alt="" />
-            <img src="./src/img/novias6.webp" alt="" />
-            <img src="./src/img/novias8.webp" alt="" />
-          </div>
-        </div>
+        <div class="marcas-container" id="marcasContainer"></div>
       </section>
 
+      
       <!-- ======================================================
                         PROCESO
     ======================================================= -->
@@ -331,6 +460,29 @@
       </section>
 
       <!-- ======================================================
+                        GALERÍA
+    ======================================================= -->
+
+      <section class="novias-gallery">
+        <div class="novias-container">
+          <span class="section-subtitle"> GALERÍA </span>
+
+          <h2>Inspiración para tu gran día.</h2>
+
+          <div class="gallery-grid">
+            <img src="./src/img/novias4.webp" alt="" />
+            <img src="./src/img/novias2.webp" alt="" />
+            <img src="./src/img/novias7.webp" alt="" />
+            <img src="./src/img/novias1.webp" alt="" />
+
+            <img src="./src/img/novias9.webp" alt="" />
+            <img src="./src/img/novias5.webp" alt="" />
+            <img src="./src/img/novias13.webp" alt="" />
+            <img src="./src/img/novias11.webp" alt="" />
+          </div>
+        </div>
+      </section>
+      <!-- ======================================================
                         TESTIMONIO
     ======================================================= -->
 
@@ -359,89 +511,37 @@
             para vos.
           </p>
 
-          <a href="#" class="novias-btn"> SOLICITAR INFORMACIÓN </a>
+          <a href="#" class="novias-btn"> SOLICITAR MÁS INFORMACIÓN </a>
         </div>
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="footer-container">
-        <!-- SEGUINOS -->
-        <div class="footer-column">
-          <h3 class="footer-toggle">SEGUINOS</h3>
-          <div class="footer-content">
-            <div class="social-icons">
-              <img
-                src="./src/img/redes1.png"
-                alt="Instagram"
-                class="social-icon"
-              />
-            </div>
-          </div>
-        </div>
+    <!-- ========================FOOTER======================================== -->
+    <div id="footer-container"></div>
 
-        <!-- NAVEGACIÓN -->
-        <div class="footer-column">
-          <h3 class="footer-toggle">NAVEGACIÓN</h3>
-          <div class="footer-content">
-            <ul>
-              <li><a href="#">INICIO</a></li>
-              <li><a href="#">SERVICIOS</a></li>
-              <li><a href="#">TIENDA</a></li>
-              <li><a href="#">CURSOS</a></li>
-              <li><a href="#">INFO Y CONTACTO</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- CONTACTO -->
-        <div class="footer-column">
-          <h3 class="footer-toggle">CONTACTÁNOS</h3>
-          <div class="footer-content">
-            <p>WHATSAPP</p>
-            <p>EMAIL</p>
-            <p>DIRECCION</p>
-          </div>
-        </div>
-      </div>
-    </footer>
-
-    <!-- ======================================================
-                GALERÍA MODAL
-====================================================== -->
-
-    <div class="gallery-modal" id="galleryModal">
-      <button
-        class="gallery-close"
-        id="galleryClose"
-        aria-label="Cerrar galería"
-      >
-        &times;
+    <!-- MODAL COMPARTIDO POR LAS GALERÍAS -->
+    <div id="galleryModal" class="gallery-modal">
+      <button id="galleryClose" type="button" aria-label="Cerrar galería">
+        ×
+      </button>
+      <button id="galleryPrev" type="button" aria-label="Imagen anterior">
+        ‹
       </button>
 
-      <button
-        class="gallery-arrow gallery-prev"
-        id="galleryPrev"
-        aria-label="Imagen anterior"
-      >
-        &#10094;
-      </button>
-
-      <div class="gallery-modal-content">
-        <img id="galleryModalImage" class="gallery-modal-image" src="" alt="" />
+      <div id="galleryModalContent">
+        <img id="galleryModalImage" src="" alt="" />
+        <video id="galleryModalVideo" controls playsinline></video>
       </div>
 
-      <button
-        class="gallery-arrow gallery-next"
-        id="galleryNext"
-        aria-label="Siguiente imagen"
-      >
-        &#10095;
+      <button id="galleryNext" type="button" aria-label="Imagen siguiente">
+        ›
       </button>
-
-      <div class="gallery-counter" id="galleryCounter"></div>
+      <span id="galleryCounter"></span>
     </div>
+
     <script src="./js/header.js"></script>
+    <script src="./js/footer.js"></script>
     <script src="./js/novias.js"></script>
+    <script src="./js/marcas.js"></script>
   </body>
 </html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+     <link rel="stylesheet" href="./src/header.css" />
+    <link rel="stylesheet" href="./src/variables.css" />
+    <link rel="stylesheet" href="./src/servicios.css" />
+    <link rel="stylesheet" href="./src/carrito.css" />
+    <link rel="stylesheet" href="./src/footer.css" />
+    <link rel="stylesheet" href="./src/marcas.css" />
+        <link rel="stylesheet" href="./src/mundomona.css" />
+    <title>Mundo MONA</title>
+    <link rel="icon" type="image/png" href="/src/img/logo_ig.webp" />
+  </head>
+  <body>
+    <body>
+          <!-- ============================HEDER========================== -->
+       <div id="header-container"></div>
+    <!-- ====================================================== -->
+
+    <!-- =================================================
+         CONTENIDO PRINCIPAL
+    ================================================== -->
+    <main class="servicio">
+        <!-- ================================================
+             PRESENTACIÓN DEL SERVICIO
+        ================================================== -->
+
+        <section class="servicio-presentacion servicios-makeup">
+            <!-- TEXTO -->
+            <div class="servicio-presentacion-info">
+                <p id="servicioDescripcion"> Nuestro studio se originó hace muchos años en una habitación pequeña
+                donde solo importaba descubrir el mundo a través de colores y
+                formas. Hoy, el maquillaje y su complemento perfecto nos identifica
+                y destaca como especialistas en el rubro.
+                </p>
+
+            </div>
+            <!-- FOTO 1080 x 1080 -->
+            <div class="servicio-presentacion-mundomona">
+                <img  id="servicioPortada" src="../src/img_servicios/mundo_mona2.webp" alt="">
+            </div>
+        </section>
+
+        <!-- =================================================
+             PROFESIONAL
+        ================================================== -->
+
+<section class="makeup-profesionales-section">
+  <div class="makeup-profesionales-container">
+    <article class="makeup-profesional-card">
+
+      <div class="makeup-profesional-foto">
+        <img
+          src="../src/img_servicios/profesional_anto2.webp"
+          alt="Anto, fundadora de MONA Studio y maquilladora profesional"
+          loading="lazy"
+        >
+      </div>
+
+
+      <div class="makeup-profesional-info">
+        <h2 class="makeup-profesional-nombre">
+          ¡Hola! Soy Anto
+        </h2>
+        <h3 class="makeup-profesional-cargo">
+          Fundadora de MONA Studio · Maquilladora profesional y formadora
+        </h3>
+
+        <div class="makeup-profesional-descripcion">
+          <p>
+           Hace diez años comencé a maquillar por curiosidad, como un hobby y por el simple gusto de descubrir algo que siempre me había atraído. Nunca imaginé que aquello que empezó en una pequeña habitación de la casa de mis papás se convertiría en mi profesión, en un proyecto propio y, con el tiempo, en MONA.
+          </p>
+
+          <p>
+            Siempre busqué construir mi propio camino. Lo que comenzó como un trabajo individual fue creciendo hasta convertirse en un estudio que hoy comparto con un equipo de profesionales que admiro y quiero, con quienes disfruto trabajar y seguir creando.
+          </p>
+
+          <p>
+            Disfruto profundamente de mi profesión y del vínculo que construyo con cada clienta. Me siento honrada cada vez que alguien nos elige para acompañarla en un momento importante de su vida, y ese sigue siendo uno de los aspectos más valiosos de mi trabajo.
+          </p>
+
+          <p>
+            Hoy, además, elijo compartir lo que aprendí a través de la formación profesional. Quise crear el curso que me hubiera gustado recibir cuando comencé a estudiar: una propuesta pensada desde mi propia experiencia y desde todo lo que fui descubriendo a lo largo de estos años.
+          </p>
+
+          <p>
+            Hoy, todo ese recorrido convive con una idea que atraviesa cada rincón de MONA: crear una experiencia que va más allá de lo estético. Un espacio donde cada detalle tiene un propósito y donde la belleza es una forma de expresión, de disfrute y de encuentro con una misma.
+          </p>
+        </div>
+      </div>
+
+    </article>
+
+  
+    <article class="makeup-staff-card">
+
+      <div class="makeup-staff-video-wrapper">
+
+        <video
+          class="makeup-staff-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-label="Conocé al equipo profesional de MONA Studio"
+        >
+          <source
+            src="../src/videos_social/video_social2.mp4"
+            type="video/mp4"
+          >
+          Tu navegador no admite la reproducción de video.
+        </video>
+      </div>
+
+      <!-- TÍTULO -->
+      <div class="makeup-staff-contenido">
+        <h2 class="makeup-staff-titulo">
+          CONOCÉ A NUESTRO STAFF
+        </h2>
+
+        <p>
+          Detrás de MONA hay un equipo de profesionales que comparte la pasión por la belleza, el compromiso con cada detalle y las ganas de hacerte sentir increíble.
+          Actualmente, nuestro staff está integrado por cinco maquilladoras y cinco peinadoras, lo que nos permite trabajar de manera coordinada y acompañar tanto a clientas individuales como a grupos numerosos en eventos sociales, adaptándonos a las necesidades de cada ocasión.
+          Cada una aporta su estilo, su experiencia y su mirada, pero nos une una misma forma de trabajar: con dedicación, profesionalismo y atención personalizada, para que cada persona se sienta única.
+        </p>
+
+        <img src="../src/img_servicios/social6.webp" alt="">
+      </div>
+
+    </article>
+  </div>
+</section>
+
+
+<!-- MODAL DEL VIDEO DEL STAFF -->
+<dialog
+  class="makeup-staff-modal"
+  aria-label="Video ampliado del staff de MONA Studio"
+>
+  <video
+    class="makeup-staff-video-grande"
+    loop
+    playsinline
+    controls
+    preload="metadata"
+    aria-label="Video del equipo profesional de MONA Studio"
+  >
+    <source
+      src="../src/videos_social/video_social2.mp4"
+      type="video/mp4"
+    >
+  </video>
+</dialog>
+
+
+<!-- TESTIMONIOS MUNDO MONA -->
+<section class="testimonios-mundo-mona" aria-label="Testimonios de Mundo Mona">
+
+  <div class="testimonios-mundo-mona-header">
+    <h3>Lo que dicen nuestras clientas de Mundo Mona</h3>
+  </div>
+
+  <!-- JavaScript genera los globos aquí -->
+  <div
+    class="testimonios-mundo-mona-chat"
+    id="testimoniosMundoMonaChat"
+    aria-live="polite"
+  ></div>
+
+</section>
+
+    <!-- ========================MARCAS======================================== -->
+
+    <section class="marcas">
+      <h2>TRABAJAMOS CON LAS MEJORES MARCAS</h2>
+
+      <div class="marcas-container" id="marcasContainer"></div>
+    </section>
+
+       <!-- ================================================
+             GALERÍA
+        =================================================== -->
+
+        <section class="servicio-galeria-section">
+            <div class="galeria-titulo">
+                <span>GALERÍA</span>
+                <h2>Algunos de nuestros trabajos</h2>
+            </div>
+            <div class="servicio-galeria">
+                <!-- VIDEO-->
+                <div class="galeria-item">
+                    <img
+                        src="../src/img_servicios/social5.webp"
+                        alt="Maquillaje de novia"
+                        loading="lazy">
+                </div>
+
+                <div class="galeria-item">
+                    <video
+                        src="../src/videos_social/video_social6.mp4"
+                        muted
+                        loop
+                        autoplay
+                        playsinline
+                        preload="metadata"
+                    ></video>
+                </div>
+
+                <!-- FOTO 3-->
+                <div class="galeria-item">
+                    <video
+                        src="../src/vid/proceso_johana_make_up.mp4"
+                        muted
+                        loop
+                        autoplay
+                        playsinline
+                        preload="metadata"
+                    ></video>
+                </div>
+
+                <div class="galeria-item">
+                    <img
+                        src="../src/img_servicios/social1.webp"
+                        alt="Maquillaje de novia"
+                        loading="lazy">
+                </div>
+
+                <div class="galeria-item">
+                    <video
+                        src="../src/vid/Trabajos3.mp4"
+                        muted
+                        loop
+                        autoplay
+                        playsinline
+                        preload="metadata"
+                    ></video>
+                </div>
+
+                 <div class="galeria-item">
+                    <img
+                        src="../src/img_servicios/social3.webp"
+                        alt="Maquillaje de novia"
+                        loading="lazy">
+                </div>
+
+                   <div class="galeria-item">
+                     <video
+                        src="../src/vid/egresadas_ayd6.mp4"
+                        muted
+                        loop
+                        autoplay
+                        playsinline
+                        preload="metadata"
+                    ></video>
+                </div>
+
+                 <div class="galeria-item">
+                    <img
+                        src="../src/img_servicios/social2.webp"
+                        alt="Maquillaje de novia"
+                        loading="lazy">
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- =================================================
+         LIGHTBOX
+    ================================================== -->
+
+    <div
+        id="galeriaLightbox"
+        class="galeria-lightbox"
+        aria-hidden="true">
+        <!-- CERRAR -->
+
+        <button
+            id="lightboxCerrar"
+            class="lightbox-cerrar"
+            type="button"
+            aria-label="Cerrar galería">
+            &times;
+        </button>
+        <!-- ANTERIOR -->
+
+        <button
+            id="lightboxAnterior"
+            class="lightbox-navegacion lightbox-anterior"
+            type="button"
+            aria-label="Imagen anterior">
+            &#10094;
+        </button>
+
+        <!-- CONTENIDO -->
+        <div class="lightbox-contenido">
+
+            <div
+                id="lightboxMedia"
+                class="lightbox-media">
+            </div>
+        </div>
+        <!-- SIGUIENTE -->
+        <button
+            id="lightboxSiguiente"
+            class="lightbox-navegacion lightbox-siguiente"
+            type="button"
+            aria-label="Imagen siguiente">
+            &#10095;
+        </button>
+    </div>
+
+     <!-- ========================FOOTER======================================== -->
+    <div id="footer-container"></div>
+ 
+
+    <script src="../js/seervicios.js"></script>
+    <script src="../js/footer.js"></script>
+    <script src="../js/header.js"></script>
+    <script src="../js/marcas.js"></script>
+  </body>
+</html>
