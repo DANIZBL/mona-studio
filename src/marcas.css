@@ -80,10 +80,12 @@
 @media (max-width: 768px) {
   .marcas {
     padding: 45px 0;
-    margin-bottom: 20px;
+    margin-bottom: 40px;
+    margin-top: 20px;
   }
 
   .marcas h2 {
+    font-size: 20px;
     padding: 0 20px;
     margin-bottom: 50px;
   }
@@ -99,7 +101,7 @@
   }
 
   .marca img {
-    max-width: 120px;
-    max-height: 70px;
+    max-width: 150px;
+    max-height: 100px;
   }
 }

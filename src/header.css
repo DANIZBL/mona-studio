@@ -1862,12 +1862,22 @@ strong {
   }
 
   .cuenta-regresiva-card {
-    width: 400px;
-    max-width: 100%;
+    width: min(400px, 100%);
+    max-width: 400px;
     height: 350px;
+
     position: relative;
-    top: 2rem;
-    padding: 28px 28px 35px;
+    top: 1.8rem;
+    bottom: auto;
+    left: 0 !important;
+    right: 0;
+
+    margin: 0 auto;
+
+    align-self: center;
+
+    padding: 28px 20px 35px;
+
     background: rgba(255, 0, 0, 0.82);
     border-radius: 18px;
     color: white;
